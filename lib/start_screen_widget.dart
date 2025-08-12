@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:quiz_app/styled_text.dart';
 
-class HomeScreenWidget extends StatefulWidget {
-  const HomeScreenWidget({super.key});
+class StartScreenWidget extends StatefulWidget {
+  const StartScreenWidget({super.key});
 
   @override
-  State<HomeScreenWidget> createState() {
-    return _HomeScreenState();
+  State<StartScreenWidget> createState() {
+    return _StartScreenState();
   }
 }
 
-class _HomeScreenState extends State<HomeScreenWidget> {
+class _StartScreenState extends State<StartScreenWidget> {
   void start() {}
 
   @override
@@ -21,13 +21,18 @@ class _HomeScreenState extends State<HomeScreenWidget> {
         const SizedBox(height: 50),
         Image.asset(
           'assets/logos/quiz-logo.png',
-          width: 400,
+          width: 350,
         ),
         const SizedBox(height: 50),
         const StyledText("Learn Flutter the fun way!"),
         const SizedBox(height: 50),
-        TextButton(
+        OutlinedButton(
           onPressed: start,
+          style: OutlinedButton.styleFrom(
+            side: const BorderSide(color: Colors.white, width: 2),
+            foregroundColor: Colors.white,
+            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+          ),
           child: const Text(
             'Start Quiz',
             style: TextStyle(
