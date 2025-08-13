@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:quiz_app/styled_text.dart';
 
 class StartScreenWidget extends StatefulWidget {
-  const StartScreenWidget({super.key});
+  const StartScreenWidget(this.onStartQuiz, {super.key});
+
+  final void Function() onStartQuiz;
 
   @override
   State<StartScreenWidget> createState() {
@@ -11,8 +13,6 @@ class StartScreenWidget extends StatefulWidget {
 }
 
 class _StartScreenState extends State<StartScreenWidget> {
-  void start() {}
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -27,7 +27,7 @@ class _StartScreenState extends State<StartScreenWidget> {
         const StyledText("Learn Flutter the fun way!"),
         const SizedBox(height: 50),
         OutlinedButton(
-          onPressed: start,
+          onPressed: widget.onStartQuiz,
           style: OutlinedButton.styleFrom(
             side: const BorderSide(color: Colors.white, width: 2),
             foregroundColor: Colors.white,

@@ -1,22 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:quiz_app/start_screen_widget.dart';
+import 'package:quiz_app/widgets/start_screen_widget.dart';
 
 class StartScreenContainer extends StatelessWidget {
-  const StartScreenContainer({super.key});
+  final VoidCallback onSwitchScreen;
+
+  const StartScreenContainer({required this.onSwitchScreen, super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Colors.red, Colors.deepPurple],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
-      ),
-      child: const Center(
-        child: StartScreenWidget(),
-      ),
+    return Center(
+      child: StartScreenWidget(onSwitchScreen),
     );
   }
 }

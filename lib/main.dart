@@ -1,12 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:quiz_app/screens/start_screen.dart';
+import 'package:quiz_app/screen_manager.dart';
 
 void main() {
   runApp(
-    const MaterialApp(
-      home: Scaffold(
-        body: StartScreenContainer(),
-      ),
-    ),
+    const QuizManager(),
   );
 }
